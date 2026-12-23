@@ -37,8 +37,8 @@ const AI_CONFIG = {
     zeroPersistence: true,
     uiApiKeyInputEnabled: false, // API keys are configured strictly in the codebase / server environment
     maxUploadFiles: 10,
-    maxSingleFileSizeMB: 25,
-    maxHttpPayloadBytes: 50 * 1024 * 1024, // 50 MB
+    maxSingleFileSizeMB: 100,
+    maxHttpPayloadBytes: 150 * 1024 * 1024, // 150 MB (covers 100 MB file + ~33% Base64 overhead)
     rateLimitPerMinutePerIp: Number(process.env.RATE_LIMIT_MAX_REQUESTS) || 400,
     rateLimitWindowMs: Number(process.env.RATE_LIMIT_WINDOW_MS) || 60000,
     lruCacheMaxItems: 500,

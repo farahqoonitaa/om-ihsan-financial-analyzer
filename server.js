@@ -49,7 +49,7 @@ function sendJson(res, statusCode, data, headers = {}) {
   res.end(JSON.stringify(data));
 }
 
-function parseBody(req, maxBytes = 50 * 1024 * 1024) {
+function parseBody(req, maxBytes = 150 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
     let body = "";
     let receivedBytes = 0;
@@ -774,6 +774,9 @@ const server = http.createServer(async (req, res) => {
 
       return sendJson(res, 404, { error: "Endpoint not found" });
     } catch (err) {
+      if (err && err.message === "PAYLOAD_TOO_LARGE") {
+        return sendJson(res, 413, { error: "Payload terlalu besar. Batas maksimum unggahan adalah 100 MB per berkas." });
+      }
       console.error("Server API Error:", err);
       return sendJson(res, 500, { error: err.message || "Internal server error" });
     }

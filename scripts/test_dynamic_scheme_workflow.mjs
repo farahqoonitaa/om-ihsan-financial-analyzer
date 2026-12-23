@@ -216,7 +216,7 @@ const SCHEME_CONFIG = vm.runInContext('SCHEME_CONFIG', sandbox);
 
 // Verify UPLOAD_CONFIG & SCHEME_CONFIG
 assert(UPLOAD_CONFIG.maxFiles === 10, `UPLOAD_CONFIG.maxFiles is 10 (got ${UPLOAD_CONFIG.maxFiles})`);
-assert(UPLOAD_CONFIG.maxFileSizeMB === 25, `UPLOAD_CONFIG.maxFileSizeMB is 25 MB (got ${UPLOAD_CONFIG.maxFileSizeMB})`);
+assert(UPLOAD_CONFIG.maxFileSizeMB === 100, `UPLOAD_CONFIG.maxFileSizeMB is 100 MB (got ${UPLOAD_CONFIG.maxFileSizeMB})`);
 assert(SCHEME_CONFIG.investasi && SCHEME_CONFIG.pengendali && SCHEME_CONFIG.nonpengendali, 'SCHEME_CONFIG defines all 3 schemes (investasi, pengendali, nonpengendali)');
 
 // AC 1: Selecting Investasi and uploading multiple valid files produces an Investment-specific analysis and preview
@@ -278,7 +278,7 @@ const valMixed = appState.schemeValidationReport;
 assert(valMixed.validCount === 1 && valMixed.invalidCount === 2, `Mixed bundle validated: 1 valid, 2 invalid (got ${valMixed.validCount} valid, ${valMixed.invalidCount} invalid)`);
 const validationHtml = getMockElement('schemeValidationReportContainer').innerHTML;
 assert(validationHtml.includes('berkas_aplikasi_berbahaya.exe') && validationHtml.includes('.exe') && validationHtml.includes('tidak didukung'), 'Invalid extension file is explicitly identified with reason');
-assert(validationHtml.includes('scan_resolusi_tinggi_32MB.pdf') && validationHtml.includes('melebihi batas maksimum 25 MB'), 'Oversized file is explicitly identified with reason');
+assert(validationHtml.includes('scan_resolusi_tinggi_120MB.pdf') && validationHtml.includes('melebihi batas maksimum 100 MB'), 'Oversized file is explicitly identified with reason');
 
 // AC 5 & AC 6: Scheme-Evidence Mismatch Detection & Scheme Switching Reprocessing
 console.log('\n--- AC 5 & AC 6: Scheme-Evidence Mismatch Flagging & Dynamic Scheme Reprocessing ---');

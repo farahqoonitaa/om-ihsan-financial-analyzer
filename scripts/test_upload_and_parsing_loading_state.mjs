@@ -101,7 +101,7 @@ assert(indexHtml.includes('Dokumen Berhasil Di-Parsing (Document Parsing & Foren
 console.log('\n--- SECTION 4: Execution Resilience & Anti-Hang Timeout ---');
 
 assert(indexHtml.includes('const controller = new AbortController();'), 'startAnalysisPipeline employs AbortController for network safety');
-assert(indexHtml.includes('setTimeout(() => controller.abort(), 6000)'), 'startAnalysisPipeline has 6000ms safe timeout to prevent freezes');
+assert(indexHtml.includes('setTimeout(() => controller.abort(), 30000)'), 'startAnalysisPipeline has 30000ms safe timeout for up to 100 MB files');
 assert(indexHtml.includes('parseResult = parseDocumentClientSide(file, fileName, textContent);'), 'startAnalysisPipeline seamlessly falls back to client parser');
 assert(indexHtml.includes('clearInterval(timerInterval);'), 'Live timer interval is cleaned up properly upon pipeline completion');
 

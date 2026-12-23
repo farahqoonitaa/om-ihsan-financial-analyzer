@@ -2294,7 +2294,7 @@
               🔒 Skema Aktif (Source of Truth): <strong id="schemeActiveTruthLabel">Investasi (Investment)</strong>
             </span>
             <span id="schemeFilesCounterBadge" style="display:inline-flex; align-items:center; gap:5px; background:#EFF6FF; border:1px solid #BFDBFE; color:#1E40AF; padding:4px 11px; border-radius:20px; font-size:11px; font-weight:700;">
-              📂 Berkas: <strong id="schemeFilesCountText">0 / 10</strong> (Maks 25 MB/berkas)
+              📂 Berkas: <strong id="schemeFilesCountText">0 / 10</strong> (Maks 100 MB/berkas)
             </span>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -2443,7 +2443,7 @@
                 Langkah 2: Unggah Dokumen Sesuai Skema (<span class="dyn-active-scheme-name">Skema Investasi</span>)
               </h3>
               <p style="margin:2px 0 0 0; font-size:12px; color:var(--ink-secondary);">
-                Unggah satu atau beberapa berkas sekaligus (hingga <strong>10 berkas</strong>, maks <strong>25 MB/berkas</strong>, format <code>.pdf, .xlsx, .xls, .csv, .json, .txt</code>). Seluruh berkas yang memenuhi syarat akan diproses secara kolektif.
+                Unggah satu atau beberapa berkas sekaligus (hingga <strong>10 berkas</strong>, maks <strong>100 MB/berkas</strong>, format <code>.pdf, .xlsx, .xls, .csv, .json, .txt</code>). Seluruh berkas yang memenuhi syarat akan diproses secara kolektif.
               </p>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
@@ -2515,7 +2515,7 @@
                 Langkah 3: Validasi Kelayakan Berkas & Kesiapan Dokumen Skema (<span class="dyn-active-scheme-name">Skema Investasi</span>)
               </h3>
               <p style="margin:2px 0 0 0; font-size:12px; color:var(--ink-secondary);">
-                Memeriksa tipe berkas, ukuran berkas (&le; 25 MB), kuota jumlah berkas (&le; 10 berkas), keterbacaan struktur, dan kesesuaian terhadap syarat dokumen skema terpilih.
+                Memeriksa tipe berkas, ukuran berkas (&le; 100 MB), kuota jumlah berkas (&le; 10 berkas), keterbacaan struktur, dan kesesuaian terhadap syarat dokumen skema terpilih.
               </p>
             </div>
           </div>
@@ -8324,7 +8324,7 @@
         <button type="button" onclick="closeUploadModal()" style="background:none; border:none; font-size:18px; cursor:pointer; color:var(--ink-secondary);">✕</button>
       </div>
       <p id="txt_modal_desc" style="font-size:12.5px; color:var(--ink); margin-bottom:10px; line-height:1.45;">
-        Letakkan satu atau beberapa berkas laporan keuangan Anda (.pdf, .xlsx, .xls, .csv, .json — maks 10 berkas, 25 MB/berkas) ke kotak di bawah. Sistem akan memproses berkas sesuai <strong>Skema Terpilih (Source of Truth)</strong>.
+        Letakkan satu atau beberapa berkas laporan keuangan Anda (.pdf, .xlsx, .xls, .csv, .json — maks 10 berkas, 100 MB/berkas) ke kotak di bawah. Sistem akan memproses berkas sesuai <strong>Skema Terpilih (Source of Truth)</strong>.
       </p>
 
       <!-- MODAL SCHEME SELECTOR (SOURCE OF TRUTH) -->
@@ -8744,8 +8744,8 @@
     // Configured Upload Limits & Pipeline Stages
     const UPLOAD_CONFIG = {
       maxFiles: 10,
-      maxFileSizeMB: 25,
-      maxFileSizeBytes: 25 * 1024 * 1024,
+      maxFileSizeMB: 100,
+      maxFileSizeBytes: 100 * 1024 * 1024,
       allowedExtensions: ['.pdf', '.xlsx', '.xls', '.csv', '.json', '.txt'],
       pipelineStages: [
         'Uploading',
@@ -15360,7 +15360,7 @@ Conflict: ${escapeHtml(c.conflict)}</div>
       }
 
       const cfg = SCHEME_CONFIG[scheme] || SCHEME_CONFIG.investasi;
-      const totalKB = queue.reduce((acc, f) => acc + (f.sizeKB || Math.round((f.size || 0)/1024)), 0);
+      const totalKB = queue.reduce((acc, f) => acc + (Number(f.sizeKB) || Math.round((f.size || 0)/1024)), 0).toFixed(1);
 
       container.innerHTML = `
         <div class="absorbed-deck-card" style="background:#FFFFFF; border:1.5px solid #93C5FD; border-left:5px solid #2563EB; border-radius:10px; padding:14px 18px; margin-bottom:16px; box-shadow:0 4px 14px rgba(37,99,235,0.06); animation:modalEnter 200ms var(--ease-out) forwards;">
@@ -15603,7 +15603,7 @@ Conflict: ${escapeHtml(c.conflict)}</div>
           </div>
         ` : `
           <div style="background:#F0FDF4; border:1px solid #86EFAC; border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:12px; color:#166534;">
-            ✅ <strong>Seluruh ${validItems.length} berkas lulus validasi format, batas ukuran (&le; 25 MB), dan kuota unggahan (&le; 10 berkas).</strong> Siap diekstraksi dan dianalisis sesuai aturan <strong>${escapeHtml(cfg.label)}</strong>.
+            ✅ <strong>Seluruh ${validItems.length} berkas lulus validasi format, batas ukuran (&le; 100 MB), dan kuota unggahan (&le; 10 berkas).</strong> Siap diekstraksi dan dianalisis sesuai aturan <strong>${escapeHtml(cfg.label)}</strong>.
           </div>
         `}
       `;
@@ -15733,7 +15733,7 @@ Conflict: ${escapeHtml(c.conflict)}</div>
 
       let parseResult = null;
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3500);
+      const timeoutId = setTimeout(() => controller.abort(), 30000);
       try {
         const apiTarget = window.location.protocol.startsWith('http')
           ? '/api/parse-document'
@@ -16553,7 +16553,7 @@ Conflict: ${escapeHtml(c.conflict)}</div>
         return handleSchemeMultiFileSelect([mismatchDoc], true, true);
       } else if (bundleKey === 'invalid_file_test') {
         const invalidExtFile = makeSyntheticFile('berkas_aplikasi_berbahaya.exe', 45056, 'MZ binary');
-        const oversizedFile = makeSyntheticFile('scan_resolusi_tinggi_32MB.pdf', 32 * 1024 * 1024, 'oversized pdf');
+        const oversizedFile = makeSyntheticFile('scan_resolusi_tinggi_120MB.pdf', 120 * 1024 * 1024, 'oversized pdf');
         const validFile = makeSyntheticFile('Laporan_Keuangan_Valid_2026.pdf', 128000, 'PT Pindo Deli Pulp and Paper Mills\nLaporan Posisi Keuangan 30 Juni 2026');
         handleSchemeMultiFileSelect([validFile, invalidExtFile, oversizedFile], false, true);
         validateSchemeUploadedFiles(true);
@@ -16637,12 +16637,15 @@ Conflict: ${escapeHtml(c.conflict)}</div>
         ? Array.from(allFilesInput)
         : (file instanceof FileList || Array.isArray(file) ? Array.from(file) : (file ? [file] : []));
       if (!isSample && incomingFiles.length > 0) {
-        file = incomingFiles[0];
-        // Synchronize with uploadedFilesQueue and validate all uploaded files against UPLOAD_CONFIG
-        appState.uploadedFilesQueue = incomingFiles.map((f, idx) => {
+        if (!Array.isArray(appState.uploadedFilesQueue)) {
+          appState.uploadedFilesQueue = [];
+        }
+        // Append newly uploaded files to the existing queue instead of replacing prior files
+        const newlyAdded = incomingFiles.map((f) => {
+          const idx = appState.uploadedFilesQueue.length;
           const v = validateSingleUploadedFile(f, idx);
-          return {
-            id: 'file_' + Date.now() + '_' + idx,
+          const item = {
+            id: 'file_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).substring(2, 7),
             file: f,
             name: f.name || `berkas_${idx + 1}.xlsx`,
             size: f.size || 0,
@@ -16656,17 +16659,27 @@ Conflict: ${escapeHtml(c.conflict)}</div>
             hasSchemeMismatch: false,
             mismatchReason: ''
           };
+          appState.uploadedFilesQueue.push(item);
+          return item;
         });
         validateSchemeUploadedFiles(false);
-        const eligibleFiles = appState.uploadedFilesQueue.filter(i => i.validationValid);
-        if (eligibleFiles.length === 0) {
-          const firstErr = appState.uploadedFilesQueue[0]?.validationErrors?.join(' | ') || 'Format atau ukuran berkas tidak valid.';
+        renderSchemeSelectionUI();
+        renderSchemeUploadedFilesQueue();
+        if (typeof renderAbsorbedFilesDeck === 'function') {
+          renderAbsorbedFilesDeck('investasi');
+          renderAbsorbedFilesDeck('pengendali');
+          renderAbsorbedFilesDeck('nonpengendali');
+        }
+        const eligibleNew = newlyAdded.filter(i => i.validationValid);
+        if (eligibleNew.length === 0) {
+          const failedItem = newlyAdded[0];
+          const firstErr = failedItem?.validationErrors?.join(' | ') || 'Format atau ukuran berkas tidak valid.';
           updateSchemePipelineStateUI('Failed', `Validasi gagal: ${firstErr}`);
-          showToast(`❌ Gagal memproses "${file.name}": ${firstErr}`, 'error');
+          showToast(`❌ Gagal memproses "${failedItem?.name || incomingFiles[0]?.name}": ${firstErr}`, 'error');
           goToSchemeJourneyStep(3);
           return;
         }
-        file = eligibleFiles[0].file;
+        file = eligibleNew[0].file;
       }
 
       updateSchemePipelineStateUI('Uploading', 'Mengunggah dan memvalidasi berkas dokumen...');
@@ -16815,10 +16828,10 @@ Conflict: ${escapeHtml(c.conflict)}</div>
         }
       }
 
-      // Try server parsing API with 6-second timeout and robust client fallback
+      // Try server parsing API with 30-second timeout and robust client fallback
       let parseResult = null;
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 6000);
+      const timeoutId = setTimeout(() => controller.abort(), 30000);
       try {
         logConsole('Menghubungi endpoint /api/parse-document...');
         const apiTarget = window.location.protocol.startsWith('http')
@@ -16867,20 +16880,22 @@ Conflict: ${escapeHtml(c.conflict)}</div>
         parseResult.mismatchExplanation = `Anda memilih skema "${selCfg.title}", namun isi dokumen "${fileName}" mengandung karakteristik "${detCfg.title}". Sistem mempertahankan skema "${selCfg.title}" sebagai Source of Truth dan menandai ketidaksesuaian ini untuk verifikasi.`;
       }
 
-      // If multiple eligible files were uploaded, parse and aggregate all eligible files in the queue
+      // If multiple eligible files were uploaded, preserve parsed results and aggregate all eligible files in the queue
       const eligibleQueueItems = (appState.uploadedFilesQueue || []).filter(i => i.validationValid);
       if (eligibleQueueItems.length > 0) {
-        eligibleQueueItems[0].parseResult = parseResult;
-        eligibleQueueItems[0].status = 'Extracting Data';
-        eligibleQueueItems[0].detectedScheme = detectedEvidenceScheme;
-        eligibleQueueItems[0].hasSchemeMismatch = hasSchemeMismatch;
-        eligibleQueueItems[0].mismatchReason = parseResult.mismatchExplanation || '';
-        for (let qIdx = 1; qIdx < eligibleQueueItems.length; qIdx++) {
+        const primaryItem = eligibleQueueItems.find(i => i.file === file) || eligibleQueueItems[eligibleQueueItems.length - 1];
+        primaryItem.parseResult = parseResult;
+        primaryItem.status = 'Extracting Data';
+        primaryItem.detectedScheme = detectedEvidenceScheme;
+        primaryItem.hasSchemeMismatch = hasSchemeMismatch;
+        primaryItem.mismatchReason = parseResult.mismatchExplanation || '';
+        for (let qIdx = 0; qIdx < eligibleQueueItems.length; qIdx++) {
           const qItem = eligibleQueueItems[qIdx];
-          const subRes = await parseSingleFileForSchemeWorkflow(qItem);
+          if (qItem === primaryItem || qItem.parseResult) continue;
+          const { parseResult: subRes } = await parseSingleFileForSchemeWorkflow(qItem.file);
           qItem.parseResult = subRes;
           qItem.status = 'Extracting Data';
-          qItem.detectedScheme = subRes.targetView || targetView;
+          qItem.detectedScheme = (subRes && subRes.targetView) || targetView;
           qItem.hasSchemeMismatch = (qItem.detectedScheme !== targetView) && !appState.schemeMismatchVerified;
         }
       }
@@ -17177,7 +17192,9 @@ Conflict: ${escapeHtml(c.conflict)}</div>
 
                 const titleEl = document.getElementById('activeBannerTitle');
                 const descEl = document.getElementById('activeBannerDesc');
-                if (titleEl) titleEl.textContent = isEn ? `Analysis Ready: ${entityName} (${fileName})` : `Analisis Selesai: ${entityName} (${fileName})`;
+                const totalQueuedValid = (appState.uploadedFilesQueue || []).filter(i => i.validationValid).length;
+                const multiSuffix = totalQueuedValid > 1 ? ` + ${totalQueuedValid - 1} berkas lainnya` : '';
+                if (titleEl) titleEl.textContent = isEn ? `Analysis Ready: ${entityName} (${fileName}${multiSuffix})` : `Analisis Selesai: ${entityName} (${fileName}${multiSuffix})`;
                 if (descEl) descEl.textContent = isEn
                   ? `Scheme workflow routed to ${targetView}. Complete rule tests and AI forensic feedback generated.`
                   : `Skema aktif diarahkan ke ${targetView}${hasSchemeMismatch ? ' (⚠️ Terdapat ketidaksesuaian bukti dokumen untuk diverifikasi)' : ''}. Seluruh uji aturan dan AI forensic feedback siap dianalisis.`;
@@ -17200,6 +17217,15 @@ Conflict: ${escapeHtml(c.conflict)}</div>
 
                 // Direct navigation to classified results view
                 switchView(targetView);
+
+                // Refresh Collective Absorbed Files Deck & Queue UI across portals
+                renderSchemeSelectionUI();
+                renderSchemeUploadedFilesQueue();
+                if (typeof renderAbsorbedFilesDeck === 'function') {
+                  renderAbsorbedFilesDeck('investasi');
+                  renderAbsorbedFilesDeck('pengendali');
+                  renderAbsorbedFilesDeck('nonpengendali');
+                }
 
                 // Render persistent Document Parsing result banner
                 renderDocParsingResultBanner(targetView, parseResult);
